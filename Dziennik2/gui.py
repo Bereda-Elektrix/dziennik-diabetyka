@@ -113,7 +113,7 @@ class DziennikDiabetyka(tk.Tk):
 
         plt.figure('Wykres Poziomu Glukozy')
         plt.clf()
-        plt.plot_date(daty, poziomy, 'b-')
+        plt.plot(daty, poziomy, 'b-')
         plt.xlabel('Data')
         plt.ylabel('Poziom Glukozy')
         plt.title('Poziom Glukozy w Czasie')
@@ -129,7 +129,7 @@ class DziennikDiabetyka(tk.Tk):
             status = "Prawidłowy poziom glukozy."
         elif 100 <= poziom <= 125:
             status = "Stan przedcukrzycowy."
-        elif poziom > 126:
+        elif poziom >= 126:
             status = "Cukrzyca."
         else:
             status = "Nieznany status."

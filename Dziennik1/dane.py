@@ -1,5 +1,5 @@
 import csv
-from Pomiar import Pomiar, oblicz_bmi
+from Pomiar import Pomiar
 from pacjent import Pacjent
 
 def zapisz_dane(pacjenci, pomiary, sciezka_pliku):
@@ -20,9 +20,11 @@ def wczytaj_dane(nazwa_pliku="data.csv"):
         czytelnik = csv.reader(plik)
         next(czytelnik)  # Skip header
         for wiersz in czytelnik:
-            if len(wiersz) == 6:
-                id_pacjenta, imie, nazwisko, data, waga, wzrost = wiersz
-                pacjenci.append(Pacjent(id_pacjenta, imie, nazwisko))
+            if len(wiersz) == 7:
+                # BMI z pliku pomijamy, bo jest liczone z wagi i wzrostu
+                id_pacjenta, imie, nazwisko, data, waga, wzrost, _ = wiersz
+                if all(p.id_pacjenta != id_pacjenta for p in pacjenci):
+                    pacjenci.append(Pacjent(id_pacjenta, imie, nazwisko))
                 pomiary.append(Pomiar(id_pacjenta, data, float(waga), float(wzrost)))
             else:
                 print(f"Niepoprawny format danych w wierszu: {wiersz}")

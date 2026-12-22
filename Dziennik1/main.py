@@ -1,8 +1,6 @@
 from dane import wczytaj_dane, zapisz_dane
 from pacjent import Pacjent
 from Pomiar import Pomiar
-from pacjent import Pacjent
-from Pomiar import Pomiar
 
 def main():
     pacjenci, pomiary = wczytaj_dane()
